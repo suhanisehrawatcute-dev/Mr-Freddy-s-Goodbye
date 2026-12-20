@@ -1,6 +1,7 @@
 // 1. Grab sherlock and all objects from the page
 const sherlock = document.querySelector(".sherlock");
 const freddys = document.querySelectorAll(".object");
+const stage = document.querySelector(".stage")
 
 // 2. Remember where sherlock is
 let x = 0;
@@ -28,9 +29,11 @@ document.onkeydown = function (event) {
     sherlock.style.top = y - 10 + "px";
 
     // e. Zoom in when landing on an object, shrink when leaving
+    stage.className = "stage";
     for (const freddy of freddys) {
         if (x === freddy.offsetLeft && y === freddy.offsetTop) {
             freddy.classList.add("big");
+            stage.classList.add("open-" + freddy.id);
         } else {
             freddy.classList.remove("big");
         }
